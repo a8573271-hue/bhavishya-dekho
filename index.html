@@ -185,6 +185,7 @@ window.hatchWidget={
 <button class="tile" id="tile-future" type="button"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="20" stroke-dasharray="2.5 5" opacity=".6"/><path d="M24 4l3.4 16.6L44 24l-16.6 3.4L24 44l-3.4-16.6L4 24l16.6-3.4z" fill="currentColor" stroke="none" opacity=".94"/><circle cx="24" cy="24" r="3" fill="#141007" stroke="none"/></svg></div><div class="tt">My Future</div><div class="ts">Career, money &amp; your coming time</div></button>
 <button class="tile" id="tile-daily" type="button"><div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="9" fill="currentColor" stroke="none" opacity=".92"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4.2 4.2M33.8 33.8L38 38M38 10l-4.2 4.2M14.2 33.8L10 38"/></svg></div><div class="tt">Daily Horoscope</div><div class="ts">Your lucky day, every day</div><span class="badge">COMING SOON</span></button>
 </div>
+<button class="detailbtn" id="bh-share-app" type="button" style="margin-top:12px">Share App with Friends</button>
 <div class="homemsg" id="bh-home-msg"></div>
 <a class="go" href="Bhavishya-Dekho.apk" download style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Download Android App (APK)</a>
 <div class="note">Works offline &bull; Your data stays on your phone</div>
@@ -2611,6 +2612,14 @@ function applyBright(){
 $("st-bright").onclick=function(){
  curBright=!curBright;applyBright();
  if(window.hatchWidget&&window.hatchWidget.setState){window.hatchWidget.setState({name:$("bh-name").value,dob:$("bh-dob").value,time:$("bh-time").value,cityIdx:getCityIdx("bh-city"),partner:"",isBoy:isBoy,shown:true,loggedIn:curLoggedIn,mobile:curMobile,bright:curBright})}
+};
+
+$("bh-share-app").onclick=function(){
+ var url="https://a8573271-hue.github.io/bhavishya-dekho/";
+ var text="Bhavishya Dekho — apni kundli banao, shadi kab hogi, career aur future aasan bhasha me jaano. Bilkul free: "+url;
+ if(navigator.share){navigator.share({title:"Bhavishya Dekho",text:text,url:url}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){$("bh-home-msg").textContent="Link copy ho gaya — doston ko bhejo!"})}
+ else{$("bh-home-msg").textContent=url}
 };
 $("bh-profile-btn").onclick=showProfile;
 $("pf-back").onclick=showHome;
